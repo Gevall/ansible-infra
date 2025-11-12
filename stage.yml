@@ -1,0 +1,8 @@
+---
+- name: Меняем имя на тестовом сервере
+  hosts: web
+  vars:
+    new_hostname: "stage-server-04"
+
+  roles:
+    - { role: 'hostname' }

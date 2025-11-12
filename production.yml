@@ -1,0 +1,9 @@
+---
+
+- name: Меняем имя на продовом сервере
+  hosts: db
+  vars:
+    new_hostname: "prod-server-05"
+
+  roles:
+    - { role: 'hostname' }
