@@ -1,0 +1,17 @@
+---
+
+- name: clone git reposytory to roles directory
+  hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: ensure roles directory exists
+      file:
+        path: "roles"
+        state: directory
+
+    - name: Копирует репу с гита в папку roles
+      git:
+        repo: 'git@github.com:Gevall/ansible-roles.git'
+        dest: "roles"
+        version: master
+        force: yes
